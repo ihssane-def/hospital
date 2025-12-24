@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Test Page</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #333; margin-bottom: 30px; text-align: center; }
+        
+        .section {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 { color: #444; margin-bottom: 15px; border-bottom: 2px solid #4CAF50; padding-bottom: 8px; }
+        
+        .form-group {
+            margin-bottom: 12px;
+        }
+        
+        label {
+            display: inline-block;
+            width: 200px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        input, select, button {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        input, select {
+            width: 300px;
+        }
+        
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 12px 20px;
+            font-weight: bold;
+            margin-right: 10px;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #45a049;
+        }
+        
+        .response {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Patient Management Test Interface</h1>
+
+    <!-- Section: Add Patient -->
+    <div class="section">
+        <h2>Add New Patient</h2>
+        <div class="grid">
+            <div class="form-group">
+                <label for="patient-fullname">Full Name:</label>
+                <input type="text" id="patient-fullname" placeholder="Enter full name">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-age">Age:</label>
+                <input type="number" id="patient-age" placeholder="Enter age" value="30">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-gender">Gender:</label>
+                <input type="text" id="patient-gender" placeholder="Enter gender" value="Male">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-diagnosis">Diagnosis:</label>
+                <input type="text" id="patient-diagnosis" placeholder="Enter diagnosis" value="Hypertension">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-symptom-severity">Symptom Severity (1-10):</label>
+                <input type="number" id="patient-symptom-severity" min="1" max="10" value="5">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-mood-score">Mood Score (1-10):</label>
+                <input type="number" id="patient-mood-score" min="1" max="10" value="7">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-sleep-quality">Sleep Quality (1-10):</label>
+                <input type="number" id="patient-sleep-quality" min="1" max="10" value="6">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-physical-activity">Physical Activity (1-10):</label>
+                <input type="number" id="patient-physical-activity" min="1" max="10" value="3">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-medication">Medication:</label>
+                <input type="text" id="patient-medication" placeholder="Enter medication" value="Lisinopril">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-therapy-type">Therapy Type:</label>
+                <input type="text" id="patient-therapy-type" placeholder="Enter therapy type" value="Medication">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-treatment-start-date">Treatment Start Date:</label>
+                <input type="date" id="patient-treatment-start-date" value="2024-01-01">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-treatment-duration">Treatment Duration (months):</label>
+                <input type="number" id="patient-treatment-duration" value="12">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-stress-level">Stress Level (1-10):</label>
+                <input type="number" id="patient-stress-level" min="1" max="10" value="4">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-outcome">Outcome:</label>
+                <input type="text" id="patient-outcome" placeholder="Enter outcome" value="Adherent">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-treatment-progress">Treatment Progress (1-10):</label>
+                <input type="number" id="patient-treatment-progress" min="1" max="10" value="8">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-ai-emotional-state">AI Emotional State:</label>
+                <input type="text" id="patient-ai-emotional-state" placeholder="Enter emotional state" value="Stable">
+            </div>
+
+            <div class="form-group">
+                <label for="patient-adherence">Adherence (%):</label>
+                <input type="text" id="patient-adherence" placeholder="Enter adherence" value="85">
+            </div>
+        </div>
+
+        <button id="add-patient-submit">Add Patient</button>
+        <div id="add-patient-response" class="response">Response will appear here...</div>
+    </div>
+
+    <!-- Section: Get All Patients -->
+    <div class="section">
+        <h2>Get All Patients</h2>
+        <button id="get-all-patients-btn">Get All Patients</button>
+        <div id="all-patients-response" class="response"></div>
+    </div>
+
+    <!-- Section: Get/Update Patient -->
+    <div class="section">
+        <h2>Get / Update Patient</h2>
+        <div class="form-group">
+            <label for="get-patient-id">Patient ID:</label>
+            <input type="number" id="get-patient-id" value="1">
+            <button id="get-patient-btn">Get Patient</button>
+        </div>
+        <div id="patient-details-response" class="response"></div>
+
+        <div class="form-group" style="margin-top: 15px;">
+            <label for="update-patient-age">New Age:</label>
+            <input type="number" id="update-patient-age" value="31">
+            <button id="update-patient-btn">Update Patient</button>
+        </div>
+        <div id="update-patient-response" class="response"></div>
+    </div>
+
+    <!-- Section: Dashboard -->
+    <div class="section">
+        <h2>Patient Dashboard</h2>
+        <button id="dashboard-summary-btn">Get Dashboard Summary</button>
+        <div id="dashboard-summary-response" class="response"></div>
+    </div>
+</div>
+
+<script>
+    const API_BASE = window.location.origin + '/api';
+
+    // Capture console errors for debugging
+    window.consoleErrors = [];
+    const originalConsoleError = console.error;
+    console.error = function(...args) {
+        window.consoleErrors.push(args.join(' '));
+        originalConsoleError.apply(console, args);
+    };
+
+    // Add Patient
+    document.getElementById('add-patient-submit').addEventListener('click', async function() {
+        const patientData = {
+            fullName: document.getElementById('patient-fullname').value,
+            age: parseInt(document.getElementById('patient-age').value) || 0,
+            gender: document.getElementById('patient-gender').value,
+            diagnosis: document.getElementById('patient-diagnosis').value,
+            symptomSeverity: parseInt(document.getElementById('patient-symptom-severity').value) || 0,
+            moodScore: parseInt(document.getElementById('patient-mood-score').value) || 0,
+            sleepQuality: parseInt(document.getElementById('patient-sleep-quality').value) || 0,
+            physicalActivity: parseInt(document.getElementById('patient-physical-activity').value) || 0,
+            medication: document.getElementById('patient-medication').value,
+            therapyType: document.getElementById('patient-therapy-type').value,
+            treatmentStartDate: document.getElementById('patient-treatment-start-date').value,
+            treatmentDuration: parseInt(document.getElementById('patient-treatment-duration').value) || 0,
+            stressLevel: parseInt(document.getElementById('patient-stress-level').value) || 0,
+            outcome: document.getElementById('patient-outcome').value,
+            treatmentProgress: parseInt(document.getElementById('patient-treatment-progress').value) || 0,
+            aiEmotionalState: document.getElementById('patient-ai-emotional-state').value,
+            adherencePercentage: document.getElementById('patient-adherence').value
+        };
+
+        try {
+            const response = await fetch(API_BASE + '/patients', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(patientData)
+            });
+
+            const result = await response.json();
+            document.getElementById('add-patient-response').textContent =
+                JSON.stringify(result, null, 2);
+
+        } catch (error) {
+            document.getElementById('add-patient-response').textContent =
+                'Error: ' + error.message;
+        }
+    });
+
+    // Get All Patients
+    document.getElementById('get-all-patients-btn').addEventListener('click', async function() {
+        try {
+            const response = await fetch(API_BASE + '/patients');
+            const result = await response.json();
+            document.getElementById('all-patients-response').textContent =
+                JSON.stringify(result, null, 2);
+        } catch (error) {
+            document.getElementById('all-patients-response').textContent =
+                'Error: ' + error.message;
+        }
+    });
+
+    // Get Patient by ID
+    document.getElementById('get-patient-btn').addEventListener('click', async function() {
+        const id = document.getElementById('get-patient-id').value;
+        try {
+            const response = await fetch(API_BASE + '/patients/' + id);
+            const result = await response.json();
+            document.getElementById('patient-details-response').textContent =
+                JSON.stringify(result, null, 2);
+        } catch (error) {
+            document.getElementById('patient-details-response').textContent =
+                'Error: ' + error.message;
+        }
+    });
+
+    // Update Patient
+    document.getElementById('update-patient-btn').addEventListener('click', async function() {
+        const id = document.getElementById('get-patient-id').value;
+        const updateData = {
+            age: parseInt(document.getElementById('update-patient-age').value) || 0
+        };
+
+        try {
+            const response = await fetch(API_BASE + '/patients/' + id, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(updateData)
+            });
+
+            const result = await response.json();
+            document.getElementById('update-patient-response').textContent =
+                JSON.stringify(result, null, 2);
+        } catch (error) {
+            document.getElementById('update-patient-response').textContent =
+                'Error: ' + error.message;
+        }
+    });
+
+    // Dashboard
+    document.getElementById('dashboard-summary-btn').addEventListener('click', async function() {
+        try {
+            const response = await fetch(API_BASE + '/patients/dashboard');
+            const result = await response.json();
+            document.getElementById('dashboard-summary-response').textContent =
+                JSON.stringify(result, null, 2);
+        } catch (error) {
+            document.getElementById('dashboard-summary-response').textContent =
+                'Error: ' + error.message;
+        }
+    });
+
+    console.log('Patient test page loaded successfully');
+</script>
+</body>
+</html>

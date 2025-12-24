@@ -1,0 +1,19 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/adherence_test_db?useSSL=false&serverTimezone=UTC
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: adherence
+    password: test123   # mets ici le mot de passe correct de ton user "adherence"
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop   # recrée la base à chaque test
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+server:
+  port: 0   # random port pour les tests

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Doctor API</title>
+</head>
+<body>
+<h1>Doctor Test Page</h1>
+
+<div style="border: 1px solid #ccc; padding: 20px; margin: 20px;">
+  <h2>Add Doctor</h2>
+  <input type="text" id="doctor-username" placeholder="Username">
+  <input type="password" id="doctor-password" placeholder="Password">
+  <input type="text" id="doctor-fullname" placeholder="Full Name">
+  <input type="text" id="doctor-specialty" placeholder="Specialty">
+  <button id="add-doctor-submit" onclick="addDoctor()">Add Doctor</button>
+</div>
+
+<div id="add-doctor-response"></div>
+</body>
+
+<script>
+  async function addDoctor() {
+      const doctorData = {
+          username: document.getElementById('doctor-username').value,
+          password: document.getElementById('doctor-password').value,
+          fullname: document.getElementById('doctor-fullname').value,
+          specialty: document.getElementById('doctor-specialty').value
+      };
+
+      try {
+          const response = await fetch(window.location.origin + '/api/doctors', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(doctorData)
+          });
+          const data = await response.json();
+          document.getElementById('add-doctor-response').textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+          document.getElementById('add-doctor-response').textContent = 'Error: ' + error;
+      }
+  }
+</script>
+</html>

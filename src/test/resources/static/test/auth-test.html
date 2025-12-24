@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Auth API</title>
+</head>
+<body>
+<h1>Auth Test Page</h1>
+
+<div style="border: 1px solid #ccc; padding: 20px; margin: 20px;">
+    <h2>Register</h2>
+    <input type="text" id="register-username" placeholder="Username">
+    <input type="password" id="register-password" placeholder="Password">
+    <select id="register-role">
+        <option value="PATIENT">Patient</option>
+        <option value="DOCTOR">Doctor</option>
+        <option value="ADMIN">Admin</option>
+    </select>
+    <button id="register-submit" onclick="register()">Register</button>
+</div>
+
+<div id="register-response"></div>
+</body>
+
+<script>
+    async function register() {
+        const userData = {
+            username: document.getElementById('register-username').value,
+            password: document.getElementById('register-password').value,
+            role: document.getElementById('register-role').value
+        };
+
+        try {
+            const response = await fetch(window.location.origin + '/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(userData)
+            });
+            const data = await response.json();
+            document.getElementById('register-response').textContent = JSON.stringify(data, null, 2);
+        } catch (error) {
+            document.getElementById('register-response').textContent = 'Error: ' + error;
+        }
+    }
+</script>
+</html>

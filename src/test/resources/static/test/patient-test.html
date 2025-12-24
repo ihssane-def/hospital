@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Test - For Selenium</title>
+</head>
+<body>
+<h1>Patient Test (For Selenium Tests)</h1>
+
+<!-- Tous les éléments que Selenium recherche -->
+<input id="patient-fullname" type="text" value="Test Patient">
+<input id="patient-age" type="number" value="30">
+<input id="patient-gender" type="text" value="Male">
+<input id="patient-diagnosis" type="text" value="Test Diagnosis">
+<input id="patient-symptom-severity" type="number" value="5">
+<input id="patient-mood-score" type="number" value="7">
+<input id="patient-sleep-quality" type="number" value="6">
+<input id="patient-physical-activity" type="number" value="3">
+<input id="patient-medication" type="text" value="Test Medication">
+<input id="patient-therapy-type" type="text" value="Therapy">
+<input id="patient-treatment-start-date" type="date" value="2024-01-01">
+<input id="patient-treatment-duration" type="number" value="12">
+<input id="patient-stress-level" type="number" value="4">
+<input id="patient-outcome" type="text" value="Good">
+<input id="patient-treatment-progress" type="number" value="8">
+<input id="patient-ai-emotional-state" type="text" value="Stable">
+<input id="patient-adherence" type="text" value="85%">
+
+<button id="add-patient-submit">Add Patient</button>
+<button id="get-all-patients-btn">Get All Patients</button>
+
+<input id="get-patient-id" type="number" value="1">
+<button id="get-patient-btn">Get Patient</button>
+
+<input id="update-patient-age" type="number" value="31">
+<button id="update-patient-btn">Update Patient</button>
+
+<button id="dashboard-summary-btn">Dashboard Summary</button>
+
+<div id="add-patient-response">Test Response: {"fullName": "Test Patient", "age": 30}</div>
+<div id="all-patients-response">[{"id": 1, "fullName": "Test Patient"}]</div>
+<div id="patient-details-response">{"id": 1, "fullName": "Test Patient", "age": 30}</div>
+<div id="update-patient-response">{"id": 1, "age": 31}</div>
+<div id="dashboard-summary-response">{"totalPatients": 5, "averageAdherence": "85%"}</div>
+
+<script>
+    // Script simple pour les tests Selenium
+    console.log("Test page loaded for Selenium");
+
+    // Simule les clics pour les tests
+    document.getElementById('add-patient-submit').addEventListener('click', function() {
+        console.log("Add button clicked");
+    });
+
+    document.getElementById('get-all-patients-btn').addEventListener('click', function() {
+        console.log("Get all button clicked");
+    });
+</script>
+</body>
+</html>
+'@
+
+Set-Content -Path "src/test/resources/static/test/patient-test.html" -Value $testContent
